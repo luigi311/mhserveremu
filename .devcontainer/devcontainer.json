@@ -12,7 +12,7 @@
 	// "features": {},
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	"forwardPorts": [4306, 8080, 443],
+	// "forwardPorts": [],
 	// "portsAttributes": {
 	//		"5001": {
 	//			"protocol": "https"
@@ -37,6 +37,7 @@
 	"runArgs": [
 		"--cap-add=SYS_PTRACE",
 		"--cap-add=SYS_ADMIN",
-		"--security-opt", "seccomp=unconfined"
+		"--security-opt", "seccomp=unconfined",
+		"--network=host"
 	]
 }
