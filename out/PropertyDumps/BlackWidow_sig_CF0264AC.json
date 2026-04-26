@@ -1,0 +1,17 @@
+{
+  "properties": [
+    { "id": "1400000000000000", "enum": "BlockRatingBonusAdd", "value": 1092616192 },
+    { "id": "1420000000000000", "enum": "BlockRatingBonusMult", "value": 1045220557 },
+    { "id": "2DA0000000000000", "enum": "DodgeRatingBonusMult", "value": 1045220557 },
+    { "id": "604D0FF75F600000", "enum": "ProcKeyword", "value": 1065353216 },
+    { "id": "604F030E38400000", "enum": "ProcKeyword", "value": 1065353216 },
+    { "id": "6121870000000000", "enum": "ProcPowerItemVariation", "value": 1065353216 },
+    { "id": "6127FB8000000000", "enum": "ProcPowerItemVariation", "value": 1065353216 },
+    { "id": "2D80000000000000", "enum": "DodgeRatingBonusAdd", "value": 1092616192 },
+    { "id": "5D80000000000000", "enum": "PowerRank", "value": 1 },
+    { "id": "18E0000000000000", "enum": "CombatLevel", "value": 1 },
+    { "id": "1880000000000000", "enum": "CharacterLevel", "value": 1 },
+    { "id": "7781870000000000", "enum": "TriggeringPowerRef", "value": -1692504678483552810 },
+    { "id": "7787FB8000000000", "enum": "TriggeringPowerRef", "value": -1692504678483552810 }
+  ]
+}

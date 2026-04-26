@@ -1,0 +1,19 @@
+{
+  "properties": [
+    { "id": "79C0000000000000", "enum": "Untargetable", "value": 1 },
+    { "id": "41E0000000000000", "enum": "Invulnerable", "value": 1 },
+    { "id": "51E0000000000000", "enum": "MissionHotspot", "value": 1 },
+    { "id": "4160000000000000", "enum": "InvalidBounceTarget", "value": 1 },
+    { "id": "6CE0000000000000", "enum": "SpawnGroupId", "value": 1 },
+    { "id": "18E0000000000000", "enum": "CombatLevel", "value": 1 },
+    { "id": "1880000000000000", "enum": "CharacterLevel", "value": 1 },
+    { "id": "64A0000000000000", "enum": "Rank", "value": -3278071075143152796 },
+    { "id": "5220000000000000", "enum": "MissionPrototype", "value": 2356138960907149996 },
+    { "id": "7AA0000000000000", "enum": "VariationSeed", "value": 1119 },
+    { "id": "4D40000000000000", "enum": "MapRegionId", "value": 1153037973349793793 },
+    { "id": "4CA0000000000000", "enum": "MapAreaId", "value": 1 },
+    { "id": "1960000000000000", "enum": "ContextAreaRef", "value": 1730009658580803067 },
+    { "id": "4CC0000000000000", "enum": "MapCellId", "value": 3 },
+    { "id": "4D20000000000000", "enum": "MapPosition", "value": 9199560998405537216 }
+  ]
+}

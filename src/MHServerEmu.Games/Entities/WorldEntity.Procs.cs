@@ -9,6 +9,10 @@ using MHServerEmu.Games.GameData.Prototypes;
 using MHServerEmu.Games.Powers;
 using MHServerEmu.Games.Powers.Conditions;
 using MHServerEmu.Games.Properties;
+using System.IO;
+using MHServerEmu.Core.Helpers;
+using System.Threading;
+using System.Linq;
 
 namespace MHServerEmu.Games.Entities
 {
@@ -95,6 +99,23 @@ namespace MHServerEmu.Games.Entities
     public partial class WorldEntity
     {
         #region Handlers
+
+        // These are intentionally simple and not thread-safe-perfect — we just want a 
+        // rough sample of inputs, not a precise capture of every call.
+
+        private static int s_dumpCount;
+        private static long s_totalCalls;
+        private static long s_uniqueShapesSeen;
+        private static long s_writeAttempts;
+        private static long s_writeSuccesses;
+        private static long s_writeFailures;
+        private static long s_skippedAtCap;
+        private static readonly Dictionary<int, long> s_signatureFrequency = new();
+        private static readonly object s_dumpLock = new();
+        private static readonly string s_dumpDirectory = Path.Combine(FileHelper.ServerRoot, "PropertyDumps");
+        private const int MaxDumps = 200;
+        private const long StatsLogInterval = 10_000;  // Log a summary every N calls
+
 
         // Handlers are ordered by ProcTriggerType enum
 
@@ -1836,8 +1857,10 @@ namespace MHServerEmu.Games.Entities
             return caster.GetPower(procPowerProtoRef);
         }
 
-        private static PropertyCollection GetProcProperties(PropertyCollection source)
+        private PropertyCollection GetProcProperties(PropertyCollection source)
         {
+            CapturePropertyCollectionSample(source, this);
+
             // Early exit: check if the source has any proc properties before allocating and copying.
             if (source.HasPropertyInRange(Property.ProcPropertyTypesAll) == false)
                 return null;
@@ -1853,6 +1876,210 @@ namespace MHServerEmu.Games.Entities
             return destination;
         }
 
+        private static void CapturePropertyCollectionSample(PropertyCollection source, WorldEntity owner)
+        {
+            long callIndex = Interlocked.Increment(ref s_totalCalls);
+
+            int signature = ComputePropertyCollectionSignature(source);
+
+            bool isFirstSighting;
+            bool atCap;
+
+            lock (s_dumpLock)
+            {
+                atCap = s_dumpCount >= MaxDumps;
+
+                if (s_signatureFrequency.TryGetValue(signature, out long existing))
+                {
+                    s_signatureFrequency[signature] = existing + 1;
+                    isFirstSighting = false;
+                }
+                else
+                {
+                    s_signatureFrequency[signature] = 1;
+                    s_uniqueShapesSeen++;
+                    isFirstSighting = true;
+                }
+
+                if (isFirstSighting && atCap == false)
+                {
+                    s_writeAttempts++;
+
+                    string protoLabel = SanitizeForFilename(GetEntityLabel(owner));
+                    string filePath = Path.Combine(
+                        s_dumpDirectory,
+                        $"{protoLabel}_sig_{signature:X8}.json");
+
+                    try
+                    {
+                        Directory.CreateDirectory(s_dumpDirectory);
+                        DumpPropertyCollection(source, filePath);
+
+                        long bytes = new FileInfo(filePath).Length;
+                        s_writeSuccesses++;
+                        s_dumpCount++;
+
+                        Logger.Warn($"[PropDump] WROTE {protoLabel} sig={signature:X8} entries=~{CountEntries(source)} bytes={bytes} call={callIndex} (unique shapes so far: {s_uniqueShapesSeen})");
+                    }
+                    catch (Exception e)
+                    {
+                        s_writeFailures++;
+                        Logger.Warn($"[PropDump] FAILED to write sig={signature:X8} call={callIndex}: {e.Message}");
+                    }
+                }
+                else if (isFirstSighting && atCap)
+                {
+                    s_skippedAtCap++;
+                    if (s_skippedAtCap <= 5 || s_skippedAtCap % 100 == 0)
+                        Logger.Warn($"[PropDump] SKIPPED new shape sig={signature:X8} (at cap, total skipped={s_skippedAtCap})");
+                    LogPropertyDumpFinalStats();
+                }
+            }
+
+            if (callIndex % StatsLogInterval == 0)
+                LogStatsSummary(callIndex);
+        }
+
+        private static string GetEntityLabel(WorldEntity owner)
+        {
+            if (owner == null)
+                return "null";
+
+            string protoName = GameDatabase.GetPrototypeName(owner.PrototypeDataRef);
+            if (string.IsNullOrEmpty(protoName))
+                return "unknown";
+
+            // Strip the directory path and the .prototype suffix, keep just the name
+            int lastSlash = protoName.LastIndexOf('/');
+            string shortName = lastSlash >= 0 ? protoName.Substring(lastSlash + 1) : protoName;
+
+            if (shortName.EndsWith(".prototype"))
+                shortName = shortName.Substring(0, shortName.Length - ".prototype".Length);
+
+            return shortName;
+        }
+
+        private static string SanitizeForFilename(string name)
+        {
+            var sb = new System.Text.StringBuilder(name.Length);
+            foreach (char c in name)
+                sb.Append(char.IsLetterOrDigit(c) ? c : '_');
+            return sb.ToString();
+        }
+
+        private static int CountEntries(PropertyCollection source)
+        {
+            int count = 0;
+            foreach (var _ in source) count++;
+            return count;
+        }
+
+        private static void LogStatsSummary(long callIndex)
+        {
+            Logger.Warn($"[PropDump] s_dumpDirectory = {s_dumpDirectory}");
+
+            long unique;
+            int dumps;
+            long attempts, successes, failures, skipped;
+            int topCount = 0;
+            int topSignature = 0;
+            long topFrequency = 0;
+
+            lock (s_dumpLock)
+            {
+                unique = s_uniqueShapesSeen;
+                dumps = s_dumpCount;
+                attempts = s_writeAttempts;
+                successes = s_writeSuccesses;
+                failures = s_writeFailures;
+                skipped = s_skippedAtCap;
+
+                // Find the most-frequent shape for context
+                foreach (var kvp in s_signatureFrequency)
+                {
+                    if (kvp.Value > topFrequency)
+                    {
+                        topFrequency = kvp.Value;
+                        topSignature = kvp.Key;
+                        topCount++;
+                    }
+                }
+            }
+
+            double dedupRatio = unique > 0 ? (double)callIndex / unique : 0;
+
+            Logger.Warn(
+                $"[PropDump] STATS calls={callIndex:N0} uniqueShapes={unique:N0} dumps={dumps}/{MaxDumps} " +
+                $"writes(ok={successes} fail={failures} skipAtCap={skipped}) " +
+                $"avgCallsPerShape={dedupRatio:F1} " +
+                $"hottestShape=sig:{topSignature:X8}@{topFrequency:N0}calls");
+        }
+
+        public static void LogPropertyDumpFinalStats()
+        {
+            LogStatsSummary(Interlocked.Read(ref s_totalCalls));
+
+            lock (s_dumpLock)
+            {
+                Logger.Warn($"[PropDump] === FINAL FREQUENCY DISTRIBUTION ===");
+
+                // Top 20 most-frequent signatures
+                var top = s_signatureFrequency
+                    .OrderByDescending(kvp => kvp.Value)
+                    .Take(20);
+
+                int rank = 1;
+                long totalCalls = s_totalCalls;
+                foreach (var kvp in top)
+                {
+                    double pct = totalCalls > 0 ? 100.0 * kvp.Value / totalCalls : 0;
+                    Logger.Warn($"[PropDump]   #{rank,2} sig={kvp.Key:X8} calls={kvp.Value:N0} ({pct:F2}%)");
+                    rank++;
+                }
+
+                Logger.Warn($"[PropDump] === END FREQUENCY DISTRIBUTION ===");
+            }
+        }
+
+        private static int ComputePropertyCollectionSignature(PropertyCollection source)
+        {
+            int hash = 17;
+            int procPropertyCount = 0;
+
+            foreach (var kvp in source)
+            {
+                hash = hash * 31 + kvp.Key.Raw.GetHashCode();
+
+                PropertyEnum e = kvp.Key.Enum;
+                if (e == PropertyEnum.Proc || e == PropertyEnum.ProcKeyword || e == PropertyEnum.ProcNotKeyword)
+                    procPropertyCount++;
+            }
+
+            return hash ^ (procPropertyCount * 0x5BD1E995);
+        }
+
+        private static void DumpPropertyCollection(PropertyCollection source, string filePath)
+        {
+            using var writer = new StreamWriter(filePath);
+            writer.WriteLine("{");
+            writer.WriteLine($"  \"properties\": [");
+            
+            bool first = true;
+            foreach (var kvp in source)
+            {
+                if (!first) writer.WriteLine(",");
+                first = false;
+                
+                // Get human-readable property name via the property info table
+                string propName = kvp.Key.Enum.ToString();
+                
+                writer.Write($"    {{ \"id\": \"{kvp.Key.Raw:X16}\", \"enum\": \"{propName}\", \"value\": {kvp.Value.RawLong} }}");
+            }
+            
+            writer.WriteLine();
+            writer.WriteLine("  ]");
+            writer.WriteLine("}");
+        }
         #endregion
     }
 }

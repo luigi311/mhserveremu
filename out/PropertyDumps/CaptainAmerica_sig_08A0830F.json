@@ -1,0 +1,13 @@
+{
+  "properties": [
+    { "id": "2860000000000000", "enum": "DamageReductionPctFromGear", "value": 1034147594 },
+    { "id": "6C20000000000000", "enum": "SkillshotReflectChancePct", "value": 1045220557 },
+    { "id": "1420000000000000", "enum": "BlockRatingBonusMult", "value": 1045220557 },
+    { "id": "1400000000000000", "enum": "BlockRatingBonusAdd", "value": 1092616192 },
+    { "id": "2A90000000000000", "enum": "Defense", "value": 1092616192 },
+    { "id": "5D80000000000000", "enum": "PowerRank", "value": 1 },
+    { "id": "2AB0000000000000", "enum": "DefenseChangePercent", "value": 1045220557 },
+    { "id": "18E0000000000000", "enum": "CombatLevel", "value": 1 },
+    { "id": "1880000000000000", "enum": "CharacterLevel", "value": 1 }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "properties": [
+    { "id": "6021017500000000", "enum": "Proc", "value": 1065353216 },
+    { "id": "6120BA8000000000", "enum": "ProcPowerItemVariation", "value": 1065353216 },
+    { "id": "5D80000000000000", "enum": "PowerRank", "value": 1 },
+    { "id": "18E0000000000000", "enum": "CombatLevel", "value": 1 },
+    { "id": "1880000000000000", "enum": "CharacterLevel", "value": 1 },
+    { "id": "7780BA8000000000", "enum": "TriggeringPowerRef", "value": 8414394014059731435 }
+  ]
+}

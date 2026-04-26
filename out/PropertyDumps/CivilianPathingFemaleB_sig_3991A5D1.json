@@ -1,0 +1,28 @@
+{
+  "properties": [
+    { "id": "72C0000000000000", "enum": "SuperCritDamageMult", "value": 1069547520 },
+    { "id": "1880000000000000", "enum": "CharacterLevel", "value": 1 },
+    { "id": "1C20000000000000", "enum": "CritDamageMult", "value": 1069547520 },
+    { "id": "4C20000000000000", "enum": "LootSpawnPrototype", "value": 1495410874785602281 },
+    { "id": "4C4A000000010000", "enum": "LootTablePrototype", "value": 4674123885207033669 },
+    { "id": "4C4C000000010000", "enum": "LootTablePrototype", "value": 4674123885207033669 },
+    { "id": "4C4E000000010000", "enum": "LootTablePrototype", "value": -8838899025338689578 },
+    { "id": "3B60000000000000", "enum": "HealthBase", "value": 1112276992 },
+    { "id": "6CE0000000000000", "enum": "SpawnGroupId", "value": 38 },
+    { "id": "18E0000000000000", "enum": "CombatLevel", "value": 1 },
+    { "id": "3BA0000000000000", "enum": "HealthMax", "value": 51 },
+    { "id": "4D40000000000000", "enum": "MapRegionId", "value": 1153037973349793793 },
+    { "id": "3C20000000000000", "enum": "HealthMaxOther", "value": 51 },
+    { "id": "64A0000000000000", "enum": "Rank", "value": -3278071075143152796 },
+    { "id": "5220000000000000", "enum": "MissionPrototype", "value": -5950878142366735701 },
+    { "id": "7AA0000000000000", "enum": "VariationSeed", "value": 3940 },
+    { "id": "4040000000000000", "enum": "InitialCharacterLevel", "value": 1 },
+    { "id": "3B20000000000000", "enum": "Health", "value": 51 },
+    { "id": "4CA0000000000000", "enum": "MapAreaId", "value": 1 },
+    { "id": "1960000000000000", "enum": "ContextAreaRef", "value": 1730009658580803067 },
+    { "id": "4CC0000000000000", "enum": "MapCellId", "value": 6 },
+    { "id": "4D20000000000000", "enum": "MapPosition", "value": 9203308134234324112 },
+    { "id": "4D00000000000000", "enum": "MapOrientation", "value": 1081824212 },
+    { "id": "5F2988C000000000", "enum": "PowerToggleOn", "value": 1 }
+  ]
+}

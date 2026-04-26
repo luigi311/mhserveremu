@@ -1,0 +1,7 @@
+{
+  "properties": [
+    { "id": "1880000000000000", "enum": "CharacterLevel", "value": 1 },
+    { "id": "18E0000000000000", "enum": "CombatLevel", "value": 1 },
+    { "id": "55A0000000000000", "enum": "NPCAmbientLock", "value": 1 }
+  ]
+}

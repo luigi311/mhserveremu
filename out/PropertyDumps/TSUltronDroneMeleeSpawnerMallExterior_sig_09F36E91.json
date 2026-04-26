@@ -1,0 +1,16 @@
+{
+  "properties": [
+    { "id": "6CE0000000000000", "enum": "SpawnGroupId", "value": 2 },
+    { "id": "18E0000000000000", "enum": "CombatLevel", "value": 1 },
+    { "id": "1880000000000000", "enum": "CharacterLevel", "value": 1 },
+    { "id": "64A0000000000000", "enum": "Rank", "value": -3278071075143152796 },
+    { "id": "5220000000000000", "enum": "MissionPrototype", "value": 2356138960907149996 },
+    { "id": "7AA0000000000000", "enum": "VariationSeed", "value": 2846 },
+    { "id": "4D40000000000000", "enum": "MapRegionId", "value": 1153037973349793793 },
+    { "id": "4CA0000000000000", "enum": "MapAreaId", "value": 1 },
+    { "id": "1960000000000000", "enum": "ContextAreaRef", "value": 1730009658580803067 },
+    { "id": "4CC0000000000000", "enum": "MapCellId", "value": 4 },
+    { "id": "4D20000000000000", "enum": "MapPosition", "value": 9201139897314835581 },
+    { "id": "4D00000000000000", "enum": "MapOrientation", "value": 1070141601 }
+  ]
+}

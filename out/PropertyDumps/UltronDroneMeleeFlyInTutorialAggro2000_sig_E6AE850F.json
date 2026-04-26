@@ -1,0 +1,29 @@
+{
+  "properties": [
+    { "id": "72C0000000000000", "enum": "SuperCritDamageMult", "value": 1069547520 },
+    { "id": "1880000000000000", "enum": "CharacterLevel", "value": 1 },
+    { "id": "1C20000000000000", "enum": "CritDamageMult", "value": 1069547520 },
+    { "id": "2260000000000000", "enum": "DamageMult", "value": 1065353216 },
+    { "id": "3BC0000000000000", "enum": "HealthMaxMagnitude", "value": 1077936128 },
+    { "id": "3B60000000000000", "enum": "HealthBase", "value": 1113587712 },
+    { "id": "6CE0000000000000", "enum": "SpawnGroupId", "value": 51 },
+    { "id": "18E0000000000000", "enum": "CombatLevel", "value": 1 },
+    { "id": "3BA0000000000000", "enum": "HealthMax", "value": 56 },
+    { "id": "4D40000000000000", "enum": "MapRegionId", "value": 1153037973349793793 },
+    { "id": "3C20000000000000", "enum": "HealthMaxOther", "value": 56 },
+    { "id": "64A0000000000000", "enum": "Rank", "value": -3278071075143152796 },
+    { "id": "5220000000000000", "enum": "MissionPrototype", "value": 2356138960907149996 },
+    { "id": "2BC0000000000000", "enum": "DetachOnContainerDestroyed", "value": 1 },
+    { "id": "7AA0000000000000", "enum": "VariationSeed", "value": 3015 },
+    { "id": "3240000000000000", "enum": "EntityState", "value": 6060052278742747984 },
+    { "id": "4760000000000000", "enum": "LastHostileTargetID", "value": 204 },
+    { "id": "4040000000000000", "enum": "InitialCharacterLevel", "value": 1 },
+    { "id": "4220000000000000", "enum": "IsDead", "value": 1 },
+    { "id": "4CA0000000000000", "enum": "MapAreaId", "value": 1 },
+    { "id": "1960000000000000", "enum": "ContextAreaRef", "value": 1730009658580803067 },
+    { "id": "4CC0000000000000", "enum": "MapCellId", "value": 6 },
+    { "id": "4D20000000000000", "enum": "MapPosition", "value": 9211813956356668944 },
+    { "id": "4D00000000000000", "enum": "MapOrientation", "value": 1078530012 },
+    { "id": "54E0000000000000", "enum": "NoEntityCollide", "value": 1 }
+  ]
+}

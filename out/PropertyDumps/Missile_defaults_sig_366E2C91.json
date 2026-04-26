@@ -1,0 +1,32 @@
+{
+  "properties": [
+    { "id": "72C0000000000000", "enum": "SuperCritDamageMult", "value": 1069547520 },
+    { "id": "1880000000000000", "enum": "CharacterLevel", "value": 1 },
+    { "id": "1C20000000000000", "enum": "CritDamageMult", "value": 1069547520 },
+    { "id": "4C20000000000000", "enum": "LootSpawnPrototype", "value": 1495410874785602281 },
+    { "id": "3B60000000000000", "enum": "HealthBase", "value": 1112276992 },
+    { "id": "1B40000000000000", "enum": "CreatorPowerPrototype", "value": 4249141686856589301 },
+    { "id": "2260000000000000", "enum": "DamageMult", "value": 1075000115 },
+    { "id": "5120000000000000", "enum": "MissileSeed", "value": 133560 },
+    { "id": "4FE0000000000000", "enum": "MissileContextIndex", "value": 2 },
+    { "id": "1B60000000000000", "enum": "CreatorRank", "value": -1137812120874907018 },
+    { "id": "1B20000000000000", "enum": "CreatorEntityAssetRefCurrent", "value": 4407937288006668788 },
+    { "id": "1B00000000000000", "enum": "CreatorEntityAssetRefBase", "value": 4407937288006668788 },
+    { "id": "0E00000000000000", "enum": "AllianceOverride", "value": 7291783664234008000 },
+    { "id": "18E0000000000000", "enum": "CombatLevel", "value": 1 },
+    { "id": "50A0000000000000", "enum": "MissileRange", "value": 1150681088 },
+    { "id": "4F80000000000000", "enum": "MissileBaseMoveSpeed", "value": 1143930880 },
+    { "id": "5FE0000000000000", "enum": "PowerUserOverrideID", "value": 341 },
+    { "id": "5060000000000000", "enum": "MissileCreatorId", "value": 341 },
+    { "id": "64A0000000000000", "enum": "Rank", "value": -3278071075143152796 },
+    { "id": "7AA0000000000000", "enum": "VariationSeed", "value": 6181 },
+    { "id": "4040000000000000", "enum": "InitialCharacterLevel", "value": 1 },
+    { "id": "3BA0000000000000", "enum": "HealthMax", "value": 51 },
+    { "id": "4D40000000000000", "enum": "MapRegionId", "value": 1153037973349793793 },
+    { "id": "3C20000000000000", "enum": "HealthMaxOther", "value": 51 },
+    { "id": "4220000000000000", "enum": "IsDead", "value": 1 },
+    { "id": "4CA0000000000000", "enum": "MapAreaId", "value": 1 },
+    { "id": "1960000000000000", "enum": "ContextAreaRef", "value": 1730009658580803067 },
+    { "id": "4CC0000000000000", "enum": "MapCellId", "value": 7 }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "properties": [
+    { "id": "1CA0000000000000", "enum": "CritRatingBonusMult", "value": 1017370378 },
+    { "id": "3B40000000000000", "enum": "HealthAddBonus", "value": 3 },
+    { "id": "1A693C0000000000", "enum": "CooldownModifierPctForKeyword", "value": 3148076810 },
+    { "id": "1880000000000000", "enum": "CharacterLevel", "value": 1 },
+    { "id": "18E0000000000000", "enum": "CombatLevel", "value": 1 },
+    { "id": "1C40000000000000", "enum": "CritDamageRating", "value": 1073741824 },
+    { "id": "25665C0000000000", "enum": "DamagePctResistVsPowerKeyword", "value": 992204554 },
+    { "id": "256A240000000000", "enum": "DamagePctResistVsPowerKeyword", "value": 1000593162 },
+    { "id": "256F2C0000000000", "enum": "DamagePctResistVsPowerKeyword", "value": 1008981770 },
+    { "id": "1420000000000000", "enum": "BlockRatingBonusMult", "value": 1022739087 },
+    { "id": "2AB0000000000000", "enum": "DefenseChangePercent", "value": 1022739087 },
+    { "id": "13E0000000000000", "enum": "BlockDamageReductionPctMod", "value": 3141835686 },
+    { "id": "3038000000000000", "enum": "EnduranceCostChangePct", "value": 3139688202 },
+    { "id": "2DA0000000000000", "enum": "DodgeRatingBonusMult", "value": 1017370378 },
+    { "id": "2360000000000000", "enum": "DamagePctBonus", "value": 1049582633 }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "properties": [
+    { "id": "21C0000000000000", "enum": "DamageOverTimeBaseUnmodified", "value": 0 },
+    { "id": "2180000000000000", "enum": "DamageOverTimeBasePerLevel", "value": 0 },
+    { "id": "21E0000000000000", "enum": "DamageOverTimeBaseUnmodPerRank", "value": 0 },
+    { "id": "2164000000000000", "enum": "DamageOverTimeBase", "value": 1080473682 },
+    { "id": "5620000000000000", "enum": "NumOfPlayersInSameRegion", "value": 1 },
+    { "id": "18E0000000000000", "enum": "CombatLevel", "value": 1 },
+    { "id": "1880000000000000", "enum": "CharacterLevel", "value": 1 }
+  ]
+}

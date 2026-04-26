@@ -1,0 +1,10 @@
+{
+  "properties": [
+    { "id": "2405180000000000", "enum": "DamagePctBonusForPowerKeyword", "value": 1050253722 },
+    { "id": "5D80000000000000", "enum": "PowerRank", "value": 1 },
+    { "id": "18E0000000000000", "enum": "CombatLevel", "value": 1 },
+    { "id": "1880000000000000", "enum": "CharacterLevel", "value": 1 },
+    { "id": "6F40000000000000", "enum": "StatStrengthDmgPctPerPoint", "value": 1025758986 },
+    { "id": "6E20000000000000", "enum": "StatFightingSkillsDmgPctPerPoint", "value": 1025758986 }
+  ]
+}

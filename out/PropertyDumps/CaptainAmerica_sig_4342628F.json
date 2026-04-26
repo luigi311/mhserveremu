@@ -1,0 +1,9 @@
+{
+  "properties": [
+    { "id": "1880000000000000", "enum": "CharacterLevel", "value": 1 },
+    { "id": "18E0000000000000", "enum": "CombatLevel", "value": 1 },
+    { "id": "5D80000000000000", "enum": "PowerRank", "value": 1 },
+    { "id": "4500000000000000", "enum": "ItemVariation", "value": 0 },
+    { "id": "3A20000000000000", "enum": "HealingOverTimeBasePct", "value": 1017370378 }
+  ]
+}

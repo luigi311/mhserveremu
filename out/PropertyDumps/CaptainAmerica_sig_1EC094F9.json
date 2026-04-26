@@ -1,0 +1,16 @@
+{
+  "properties": [
+    { "id": "5580000000000000", "enum": "NoMissileCollide", "value": 1 },
+    { "id": "612CED8000000000", "enum": "ProcPowerItemVariation", "value": 1065353216 },
+    { "id": "612E3E8000000000", "enum": "ProcPowerItemVariation", "value": 1065353216 },
+    { "id": "60219C7D00000000", "enum": "Proc", "value": 1065353216 },
+    { "id": "602C59DB00000000", "enum": "Proc", "value": 1065353216 },
+    { "id": "1880000000000000", "enum": "CharacterLevel", "value": 1 },
+    { "id": "18E0000000000000", "enum": "CombatLevel", "value": 1 },
+    { "id": "5D80000000000000", "enum": "PowerRank", "value": 1 },
+    { "id": "41E0000000000000", "enum": "Invulnerable", "value": 1 },
+    { "id": "17E0000000000000", "enum": "CCResistAlwaysAll", "value": 1 },
+    { "id": "778CED8000000000", "enum": "TriggeringPowerRef", "value": 4030192067333526726 },
+    { "id": "778E3E8000000000", "enum": "TriggeringPowerRef", "value": 4030192067333526726 }
+  ]
+}
